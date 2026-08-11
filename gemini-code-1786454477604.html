@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VM – متجر وسيط الطلبات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="container">
+
+        <!-- رأس الصفحة -->
+        <div class="header">
+            <div class="logo" id="mainLogo">VM <span>•</span> وسيط</div>
+            <button class="badge-cart" onclick="toggleCart()">
+                🛒 السلة <span class="count" id="cartCount">0</span>
+            </button>
+        </div>
+
+        <!-- صفحة الزبون -->
+        <div id="customer-page" class="page active">
+            <h2>🛍️ اختر منتجاتك</h2>
+            <p class="sub-text">أضف ما تحتاجه لسلتك واطلب بسهولة</p>
+            
+            <div class="products-grid" id="productsContainer">
+                <!-- يتم تعبئتها ديناميكياً عبر الجافاسكريبت -->
+            </div>
+
+            <div class="customer-form">
+                <h2>📋 بيانات التوصيل</h2>
+                <div class="input-group">
+                    <input type="text" id="custName" placeholder="الاسم الكامل *" autocomplete="name">
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="custPhone" placeholder="رقم الهاتف *" autocomplete="tel">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="custAddress" placeholder="العنوان أو نقطة الدالة">
+                </div>
+                <button class="btn-location" id="locateBtn" onclick="getLocation()">📍 تحديد موقعي الحالي (GPS)</button>
+                <div class="coords">
+                    <span id="latDisplay">خط العرض: --</span>
+                    <span id="lngDisplay">خط الطول: --</span>
+                </div>
+                <input type="hidden" id="custLat">
+                <input type="hidden" id="custLng">
+                <button class="btn-submit" onclick="submitOrder()">📦 إرسال الطلب الآن</button>
+            </div>
+        </div>
+
+        <!-- صفحة العامل -->
+        <div id="delivery-page" class="page">
+            <button class="back-btn" onclick="showPage('customer-page')">← العودة للرئيسية</button>
+            <h2>🚚 طلبات التوصيل</h2>
+            <p class="sub-text">الطلبات الواردة مباشرة</p>
+            <div id="delivery-orders" class="orders-list"></div>
+        </div>
+
+        <!-- صفحة المدير -->
+        <div id="admin-page" class="page">
+            <button class="back-btn" onclick="showPage('customer-page')">← العودة للرئيسية</button>
+            <h2>📊 لوحة التحكم والإدارة</h2>
+            <p class="sub-text">إدارة وتعديل المنتجات المعروضة</p>
+            
+            <div class="admin-add-form">
+                <h3>إضافة منتج جديد</h3>
+                <input type="text" id="newProdName" placeholder="اسم المنتج">
+                <input type="number" id="newProdPrice" placeholder="السعر (د.ل)" step="0.5">
+                <input type="text" id="newProdDesc" placeholder="الوصف المختصر">
+                <input type="text" id="newProdImg" placeholder="رابط الصورة (URL)">
+                <button class="btn-add-product" onclick="addNewProduct()">+ إضافة المنتج</button>
+            </div>
+
+            <div class="admin-products" id="adminProductsContainer"></div>
+        </div>
+
+        <!-- نافذة السلة المنبثقة -->
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-content">
+                <div class="cart-header">
+                    <h2>🛒 سلة المشتريات</h2>
+                    <span style="font-size: 13px; color: #64748b;" id="cartCountModal">0 عناصر</span>
+                </div>
+                <div id="cartItems" class="cart-items-list"></div>
+                <div class="cart-total" id="cartTotal">المجموع: 0.00 د.ل</div>
+                <button class="close-cart" onclick="toggleCart()">إغلاق السلة</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- مكتبات Firebase المتوافقة (Compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
